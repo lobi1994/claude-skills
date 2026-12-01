@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{title}} – Project Overview</title>
+<style>
+/* Design wie lobi1994.github.io, als heller Druckmodus: eine Akzentfarbe, Haarlinien, keine Boxen.
+   --accent für Punkte/Linien, --accent-ink (dunkler) für Text, damit er auf Weiß lesbar ist. */
+:root{--accent:#4fd1b5;--accent-ink:#0e7c67;--bg:#ffffff;--fg:#111214;--soft:#3d4045;--mute:#6b6e74;--line:rgba(0,0,0,.12)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--bg);color:var(--fg);font:11pt/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.page{padding:18mm 20mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cover{height:297mm;display:flex;flex-direction:column;justify-content:space-between;page-break-after:always;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;left:20mm;top:12mm;width:40px;height:3px;border-radius:2px;background:var(--accent)}
+.kick{font-size:10pt;color:var(--accent-ink);letter-spacing:.04em}
+.label{font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:46pt;line-height:1;letter-spacing:-.04em;font-weight:600;margin-top:14px;text-wrap:balance}
+.lead{font-size:14pt;color:var(--soft);max-width:150mm;margin-top:16px}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:10pt;color:var(--soft);margin-top:22px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(79,209,181,.22)}
+.cover-img{margin-top:26px;width:100%;max-height:105mm;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.facts div{padding:10px 0;border-top:1px solid var(--line)}
+.facts dt{font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin-top:2px;font-size:10.5pt}
+.facts a{border-bottom:1px solid var(--accent)}
+a{color:inherit;text-decoration:none}
+/* Inhalt (aus dem Markdown) */
+.content h2{font-size:20pt;letter-spacing:-.02em;font-weight:600;margin:0 0 12px;padding-top:22px;border-top:1px solid var(--line);break-after:avoid}
+.content h2:first-child{border-top:0;padding-top:0}
+.content h2+*{margin-top:0}
+.content section{margin-bottom:26px}
+.content h3{font-size:12.5pt;font-weight:600;margin:18px 0 4px;break-after:avoid}
+.content p,.content li{color:var(--soft)}
+.content p+p{margin-top:8px}
+.content strong{color:var(--fg);font-weight:600}
+.content ul,.content ol{padding-left:18px;margin:6px 0}
+.content li{margin:3px 0}
+.content li::marker{color:var(--accent)}
+.content code{font:9.5pt ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--fg);background:rgba(0,0,0,.05);padding:1px 5px;border-radius:4px}
+.content table{width:100%;border-collapse:collapse;margin:8px 0;font-size:10pt}
+.content th{text-align:left;font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;padding:6px 8px 6px 0}
+.content td{border-top:1px solid var(--line);padding:8px 8px 8px 0;color:var(--soft);vertical-align:top}
+.content td:first-child{color:var(--fg)}
+.content figure{margin:12px 0 18px;break-inside:avoid}
+.content figure img{display:block;width:100%;max-height:85mm;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#f4f5f6}
+.content figcaption{font-size:9pt;color:var(--mute);margin-top:6px}
+.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.gallery img{max-height:60mm}
+.gallery figure{margin:0}
+/* Funktionen: Text links, Bild rechts (wie auf der Website). Ohne Bild oder mit .wide: einspaltig */
+.feature{display:grid;grid-template-columns:1fr 1.15fr;gap:8mm;align-items:start;break-inside:avoid;padding:14px 0;border-top:1px solid var(--line)}
+.feature:not(:has(figure)),.feature.wide{display:block}
+.feature h3{margin-top:0}
+.feature figure{margin:0}
+.feature.wide figure{margin-top:10px}
+.content h2+.feature{border-top:0;padding-top:4px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm;margin-top:6px}
+.steps div{border-top:1px solid var(--line);padding-top:8px;break-inside:avoid}
+.steps small{display:block;font-size:8.5pt;color:var(--accent-ink);letter-spacing:.08em}
+.steps b{display:block;font-size:10.5pt;margin:4px 0 2px;font-weight:600}
+.steps span{font-size:9.5pt;color:var(--soft)}
+.foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font-size:8.5pt;color:var(--mute);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<!-- DECKBLATT: Platzhalter {{…}} aus dem Frontmatter füllen -->
+<div class="page cover">
+  <div>
+    <div class="label">Project Overview</div>
+    <div class="kick" style="margin-top:28px">{{type}}</div>
+    <h1>{{title}}</h1>
+    <p class="lead">{{summary}}</p>
+    <div class="status"><i></i>{{status}}</div>
+    <!-- optional: Hauptbild, sonst Zeile löschen -->
+    <img class="cover-img" src="{{cover_image}}" alt="">
+  </div>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>{{stack}}</dd></div>
+    <div><dt>{{label_updated}}</dt><dd>{{updated}}</dd></div>
+    <div><dt>Link</dt><dd><a href="{{link}}">{{link}}</a></dd></div>
+    <div><dt>{{label_author}}</dt><dd>Matthias Lobinger</dd></div>
+  </dl>
+</div>
+<!-- INHALT: Markdown-Body als HTML. Jede ## Sektion in <section>.
+     Funktion: <div class="feature"><div><h3>…</h3><p>…</p></div><figure><img src="…"><figcaption>…</figcaption></figure></div>
+     Sehr breites Bild (Seitenverhältnis > 1.6): class="feature wide". Architektur: <div class="steps"><div><small>01</small><b>…</b><span>…</span></div>…</div>
+     Galerie: <div class="gallery"><figure>…</figure>…</div> -->
+<div class="page content">
+{{content}}
+<div class="foot"><span>Matthias Lobinger · lobi1994.github.io</span><span>{{title}} · {{updated}}</span></div>
+</div>
+</body>
+</html>
