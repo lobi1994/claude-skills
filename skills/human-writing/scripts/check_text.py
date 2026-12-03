@@ -50,7 +50,6 @@ PATTERNS = [
     ("4.2", "Liste mit fetter Mini-Überschrift", r"^\s*([-*•]|\d+\.)\s+\*\*[^*]+:?\*\*:?"),
     ("4.3", "Trennlinie", r"^\s*(---+|\*\*\*+|___+)\s*$"),
     ("4.4", "Emoji", "[\U0001F300-\U0001FAFF☀-➿⭐✅❌]"),
-    ("4.6", "Englische Anführungszeichen/Apostroph", "[“”’]"),
     ("4.7", "Geviertstrich (—)", "—"),
     ("4.8", "Markdown-Überschrift/Link", r"(^#{1,6}\s|\[[^\]]+\]\(https?://)"),
     # 5 chat leftovers
@@ -75,6 +74,12 @@ def scan(text):
             line_no = text.count("\n", 0, m.start()) + 1
             snippet = m.group(0).strip()
             hits.append((line_no, sec, label, snippet[:80]))
+    # English curly quotes. “ is the correct German closing quote after „, so skip those.
+    for m in re.finditer("[\u201C\u201D]", text):
+        before = text[:m.start()]
+        if m.group(0) == "\u201C" and before.rfind("\u201E") > before.rfind("\u201C"):
+            continue
+        hits.append((text.count("\n", 0, m.start()) + 1, "4.6", "Englische Anführungszeichen", m.group(0)))
     # dash density: more than 1 em/en dash per 150 words in running text
     words = len(text.split())
     dashes = text.count("—") + len(re.findall(r"\s–\s", text))
